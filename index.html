@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakerz Bite | Premium Bakery and CafÃ©</title>
+<meta name="description" content="Bakerz Bite: over 300 baked products fresh every day, made with real butter, fresh cream and unbleached flour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<meta name="theme-color" content="#101A35">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,800&display=swap" rel="stylesheet">
+<script>
+/* If a photo fails to load, show a branded illustration in its place. */
+addEventListener('error', function(e){
+  var el = e.target;
+  if(!el || el.tagName !== 'IMG' || el.getAttribute('data-fallback')) return;
+  el.setAttribute('data-fallback','1');
+  var cake = '<path fill="#34306B" d="M90 170h220v80H90z"/><path fill="#FFF9F2" d="M90 170h220v22c-18 0-18 20-37 20s-18-20-36-20-19 28-38 28-18-28-37-28-18 16-36 16-18-16-36-16z"/><circle fill="#101A35" cx="200" cy="150" r="17"/><path stroke="#D9DCE5" stroke-width="10" d="M70 255h260"/>';
+  var cup = '<path fill="#34306B" d="M130 140h130l-14 110h-102z"/><path fill="none" stroke="#34306B" stroke-width="12" d="M255 165c50 0 40 55-8 50"/><path fill="none" stroke="#FFF9F2" stroke-width="8" d="M165 115c-18-22 18-28 0-52M215 115c-18-22 18-28 0-52"/>';
+  var drink = /coffee|cappuccino|latte|flat white|lemon|drink|glass|mug|cup with|beverage/i.test(el.alt) && !/cupcake/i.test(el.alt);
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#B9A4D6"/><circle cx="200" cy="190" r="140" fill="#E9E0F3"/>' + (drink ? cup : cake) + '</svg>';
+  el.removeAttribute('srcset');
+  el.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+}, true);
+</script>
+<script>/* apply the saved day or night theme before the page paints */
+(function(){var t;try{t=localStorage.getItem('bb-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'night':'day';document.documentElement.setAttribute('data-theme',t)})();</script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/experience.css">
+<script>
+/* show the loader only when JavaScript is running, on the first page of a visit */
+(function(){
+  var seen = false;
+  try { seen = !!sessionStorage.getItem('bb-seen'); sessionStorage.setItem('bb-seen','1'); } catch(e){}
+  if(!seen) document.documentElement.classList.add('bb-loading');
+})();
+</script>
+</head>
+<body class="home">
+<!-- ===== Added: loader ===== -->
+<div id="bbLoader" role="status" aria-label="Loading Bakerz Bite">
+  <svg class="bb-cup" viewBox="0 0 140 130" aria-hidden="true">
+    <g class="whisk" fill="none" stroke="#E9E0F3" stroke-width="3" stroke-linecap="round"><path d="M105 75l20-48"/><path d="M105 75c-16 6-24 26-14 32s24-10 14-32zM105 75c-6 12-14 24-14 32M105 75c2 14-4 28-14 32"/></g>
+    <path fill="#8E75BC" d="M30 70h60l-9 46H39z"/><path stroke="#E9E0F3" stroke-width="2" d="M45 74l4 38M60 74v38M75 74l-4 38"/>
+    <g class="frost"><path fill="#FFF9F2" d="M28 72c-12-4-8-20 6-20-4-14 10-22 20-18 2-16 24-16 24 0 14-4 24 8 18 18 14 2 14 18 0 20z"/><circle cx="62" cy="20" r="8" fill="#D63A55"/></g>
+    <path class="spark" fill="#FFF9F2" d="M16 24l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/></svg>
+  <div class="bb-name">Bakerz <i>Bite</i></div>
+  <div class="bb-text">Baking Happiness...</div>
+  <div class="bb-bar"></div>
+</div>
+<script>
+(function(){
+  var root = document.documentElement, start = Date.now(), done = false;
+  function finish(){
+    if(done) return; done = true;
+    root.classList.replace('bb-loading','bb-done');
+    dispatchEvent(new Event('bb:ready'));
+    setTimeout(function(){ var l = document.getElementById('bbLoader'); if(l) l.remove(); }, 900);
+  }
+  addEventListener('load', function(){ setTimeout(finish, root.classList.contains('bb-loading') ? Math.max(0, 1400 - (Date.now() - start)) : 0); });
+  setTimeout(finish, 4500); /* never keep visitors waiting on a slow network */
+})();
+</script>
+
+<a class="skip" href="#main">Skip to content</a>
+<noscript><p style="padding:100px 20px;text-align:center">Please turn on JavaScript to see our menu, gallery and order tools.</p></noscript>
+
+<div class="bg" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Bakerz Bite home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path style="stroke:none;animation:none;stroke-dasharray:none;fill:#B9A4D6" d="M13 27c-3.500-1-3.500-7 1.500-7.500-.5-5 5-7 7.500-5 2-3.500 9-2.500 9.500 2.500 4-.5 6 3.500 4.500 6.500-.5 2-2 3.500-4 3.500z"/><path style="stroke:none;animation:none;stroke-dasharray:none;fill:#FFF9F2" d="M13.500 29h21l-2.800 9.200a2 2 0 0 1-1.900 1.400H18.200a2 2 0 0 1-1.900-1.400z"/><path style="fill:none;stroke:#5B4A8A;stroke-width:1.6;animation:none;stroke-dasharray:none" d="M19.500 31l1.200 6.500M24 31v6.500M28.500 31l-1.200 6.500"/><circle style="fill:#FFF9F2;stroke:none" cx="26" cy="10.500" r="2.800"/></svg><span class="word">Bakerz <i>Bite</i></span></a>
+    <nav id="nav" aria-label="Main"><a href="index.html" class="on" aria-current="page">Home</a><a href="pages/menu.html">Menu</a><a href="pages/studio.html">Studio</a><a href="pages/journal.html">Journal</a><a href="pages/shop.html">Merchandise</a><a href="pages/offers.html">Offers</a><a href="pages/gallery.html">Gallery</a></nav>
+    <button type="button" class="tool" id="themeBtn" aria-pressed="false" aria-label="Night theme" title="Day or night theme"></button>
+    <button type="button" class="tool" id="partyBtn" aria-pressed="false" aria-label="Birthday celebration mode" title="Birthday celebration mode"></button>
+    <button type="button" class="tool" id="wishBtn" aria-label="My sweet wishlist" title="My sweet wishlist"><b></b></button>
+    <button type="button" class="btn lilac small" data-basket><span>Cart (<span class="count">0</span>)</span></button>
+    <button type="button" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="floaters" data-floaters="wheat,berry,bean,flower,butter" aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div class="copy">
+      <h1>Welcome to <em>Bakerz Bite</em></h1>
+      <p class="sub">Freshly Baked Happiness, Every Single Day.</p>
+      <p class="motto">Where Smiles Are Served Daily.</p>
+      <div class="actions"><a class="btn primary" href="pages/menu.html">Explore Our Menu</a><a class="btn glass" href="#promise">Discover More</a><a class="btn glass" href="#design">Design Your Cake</a></div>
+    </div>
+    <div class="showcase" id="showcase" role="group" aria-roledescription="carousel" aria-label="Revolving dessert showcase">
+      <div class="ring-view"><div class="ring" id="ring"></div><div class="stand" aria-hidden="true"></div></div>
+      <p class="ring-name" id="ringName"></p>
+      <div class="actions center"><button type="button" class="btn glass small" id="ringPrev" aria-label="Previous dessert">â†</button><button type="button" class="btn glass small" id="ringPause" aria-pressed="false">Pause</button><button type="button" class="btn glass small" id="ringNext" aria-label="Next dessert">â†’</button></div>
+    </div>
+  </div>
+</section>
+
+<div class="ribbon"><div class="ribbon-box"><div class="ribbon-track"><ul><li>Freshly baked every single day</li><li>Real butter, fresh cream, unbleached flour</li><li>Over 300 baked products</li><li>Design your own celebration cake</li><li>Sweet gift boxes for every occasion</li><li>Where Smiles Are Served Daily</li></ul><ul aria-hidden="true"><li>Freshly baked every single day</li><li>Real butter, fresh cream, unbleached flour</li><li>Over 300 baked products</li><li>Design your own celebration cake</li><li>Sweet gift boxes for every occasion</li><li>Where Smiles Are Served Daily</li></ul></div></div><button type="button" id="ribbonPause" aria-pressed="false">Pause</button></div>
+
+<section id="doors" class="doors-wrap">
+  <div class="wrap"><h2 class="sr">Sweet experiences</h2><nav class="doors" id="doorNav" aria-label="Sweet experiences"></nav></div>
+</section>
+
+<section id="mood" class="tinted">
+  <div class="floaters" data-floaters="berry,flower" aria-hidden="true"></div>
+  <div class="wrap"><div class="head"><span class="kicker">How are you feeling?</span><h2>Discover Your Sweet Mood</h2><p>Choose a mood and weâ€™ll set a little tray for it.</p></div>
+    <div class="moods" id="moods" role="group" aria-label="Moods"></div>
+    <div class="mood-result" aria-live="polite"><p id="moodLine">Tap a mood above to begin.</p><div class="cards" id="moodCards"></div>
+      <div class="actions center"><button type="button" class="btn glass small" id="moodMore" hidden>Show me something else</button></div></div></div>
+</section>
+
+<section id="promise">
+  <div class="wrap">
+    <div class="head"><h2>What we promise every guest</h2><p>Simple rules that shape every tray that leaves our ovens.</p></div>
+    <div class="promises">
+      <article class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l4-8h14v8zM7 9v8"/></svg><h3>Only the real thing</h3><p>Real butter, fresh cream and unbleached flour.</p></article>
+      <article class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><h3>Premium ingredients</h3><p>We choose quality first, from cocoa and berries to coffee beans.</p></article>
+      <article class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Freshly prepared</h3><p>Our products are prepared fresh, every single day.</p></article>
+      <article class="promise"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.6-8-10.5A4.5 4.5 0 0112 7a4.5 4.5 0 018 2.5C20 15.4 12 20 12 20z"/></svg><h3>Family-style service</h3><p>A friendly welcome, as if you were eating at our own table.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="tinted" id="cake-of-the-day">
+  <div class="wrap"><div class="head"><span class="kicker">Todayâ€™s spotlight</span><h2>Cake of the Day</h2><p>A different cake from our menu takes the stand each day.</p></div>
+    <article class="glasscard cotd" id="cotd"></article></div>
+</section>
+
+<section id="seasons">
+  <div class="wrap"><div class="head"><span class="kicker">The year in sweets</span><h2>Seasonal Dessert Collections</h2><p id="seasonLine"></p></div>
+    <div class="tools tabs" id="seasonTabs" role="group" aria-label="Season"></div>
+    <div class="season-grid" id="seasonGrid"></div>
+    <p class="note">Sample collections drawn from our menu. Ask staff what is in the case today.</p></div>
+</section>
+
+<section class="midnight" id="drops">
+  <div class="floaters" data-floaters="bean,butter" aria-hidden="true"></div>
+  <div class="wrap"><div class="head"><span class="kicker">For a little while</span><h2>Limited Edition Drops</h2><p>Featured bakes with a season of their own.</p></div>
+    <div class="drops" id="dropList"></div>
+    <p class="note">Sample drop calendar. Please confirm dates and availability with the bakery.</p></div>
+</section>
+
+<section class="midnight" id="design">
+  <div class="wrap"><div class="head"><span class="kicker">Made for your moment</span><h2>Build Your Own Cake</h2><p>Choose your layers and watch it come together. We will confirm price and availability when you order.</p></div>
+    <div class="studio">
+      <div class="preview paper"><svg viewBox="0 0 360 380" role="img" aria-label="Cake preview"><g id="cakeArt"></g></svg><p id="cakeText" aria-live="polite"></p></div>
+      <form class="options" id="designer">
+        <div id="builderFields"></div>
+        <div><label class="t" for="cakeMsg">Message on the cake (optional)</label><input id="cakeMsg" maxlength="26" placeholder="Happy birthday, Sam"></div>
+        <div class="actions"><button class="btn primary" type="submit">Send design to order form</button><button class="btn glass" type="button" id="cakeKeep">Save design</button><button class="btn glass" type="button" id="cakeSurprise">Surprise me</button></div>
+      </form>
+    </div></div>
+</section>
+
+<section id="gift-corner">
+  <div class="wrap"><div class="head"><span class="kicker">Wrapped with love</span><h2>Sweet Gift Corner</h2><p>Gift boxes and hampers filled from our menu. Box styles shown are for inspiration; ask us about wrapping.</p></div>
+    <div class="cards" id="gifts"></div></div>
+</section>
+
+<section class="tinted" id="pairings">
+  <div class="wrap"><div class="head"><span class="kicker">Better together</span><h2>Perfect Pairings</h2><p>Coffee and bakes that bring out the best in each other.</p></div>
+    <div class="cards" id="pairs"></div></div>
+</section>
+
+<section id="behind">
+  <div class="wrap"><div class="head"><span class="kicker">From our hands to yours</span><h2>Behind the Bakery</h2><p>Keep it real, keep it fresh, and never rush what needs time.</p></div>
+    <ol class="story"><li><div class="pic"><img loading="lazy" decoding="async" width="600" height="800" src="https://images.unsplash.com/photo-1549590143-d5855148a9d5?auto=format&fit=crop&w=600&h=800&q=80" alt="Flour being poured on a table beside eggs and a whisk"></div><h3>Gather</h3><p>It starts with real butter, fresh cream and unbleached flour.</p></li><li><div class="pic"><img loading="lazy" decoding="async" width="600" height="800" src="https://images.unsplash.com/photo-1480215825332-69732b261cc2?auto=format&fit=crop&w=600&h=800&q=80" alt="Baker holding a rolling pin over dough"></div><h3>Roll</h3><p>Dough gets the time it needs to rise, fold and develop.</p></li><li><div class="pic"><img loading="lazy" decoding="async" width="600" height="800" src="https://images.unsplash.com/photo-1554643895-20d00c6cdeda?auto=format&fit=crop&w=600&h=800&q=80" alt="Baker preparing pastry by hand"></div><h3>Shape</h3><p>Careful hands and attention to the small details.</p></li><li><div class="pic"><img loading="lazy" decoding="async" width="600" height="800" src="https://images.unsplash.com/photo-1499889808931-317a0255c0e9?auto=format&fit=crop&w=600&h=800&q=80" alt="Person holding a tray of freshly baked muffins"></div><h3>Bake</h3><p>Out of the oven fresh, every single day.</p></li></ol></div>
+</section>
+
+<section class="tinted" id="moments">
+  <div class="wrap"><div class="head"><span class="kicker">Pin your favourites</span><h2>Sweet Moments</h2><p>Tap any photo to see it larger.</p></div>
+    <div class="masonry" id="masonry"></div>
+    <div class="actions" style="justify-content:center;margin-top:20px"><a class="btn primary" href="pages/gallery.html">See the full gallery</a></div></div>
+</section>
+
+<section id="reviews-home">
+  <div class="wrap"><div class="head"><span class="kicker">Kind words</span><h2>Guest Reviews</h2><p>Feedback from visitors.</p></div>
+    <div class="cards" id="homeReviews"></div>
+    <div class="actions" style="justify-content:center;margin-top:28px"><a class="btn glass" href="pages/feedback.html">Share your feedback</a></div></div>
+</section>
+</main>
+
+<svg class="wave" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#34306B" d="M0 50c240 60 480-50 760 0s480 30 680-20v80H0z"/><path fill="#101A35" d="M0 82c240 30 500-42 760-8s460 22 680-8v44H0z"/></svg>
+<footer>
+  <div class="wrap">
+    <p class="fsign">Where Smiles Are Served Daily.</p>
+    <div class="fgrid">
+      <div><a class="logo" href="index.html" aria-label="Bakerz Bite home"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path pathLength="1" d="M24 24c3 0 3.5 4 .5 5-4 1.5-8-2-7-6.5 1.500-6 9.500-8 14-3.500 5 5 2.500 15-6 16.500-9 1.500-16-6-14-15"/></svg><span class="word">Bakerz <i>Bite</i></span></a>
+        <p>A premium bakery and cafÃ© baking fresh every day with real butter, fresh cream and unbleached flour. Where Smiles Are Served Daily.</p>
+        <ul class="social" id="social" hidden></ul>
+        <p class="counter" title="Total visits to this site"><span id="visits">â€¦</span> visits</p></div>
+      <nav aria-label="Quick links"><h2>Quick links</h2><ul><li><a href="index.html">Home</a></li><li><a href="pages/menu.html">Menu</a></li><li><a href="pages/studio.html">Studio</a></li><li><a href="pages/journal.html">Journal</a></li><li><a href="pages/shop.html">Merchandise</a></li><li><a href="pages/offers.html">Offers</a></li><li><a href="pages/gallery.html">Gallery</a></li><li><a href="pages/about.html">About Us</a></li><li><a href="pages/faq.html">FAQ</a></li><li><a href="pages/contact.html">Contact Us</a></li></ul></nav>
+      <div><h2>Menu categories</h2><ul><li><a class="fcat" href="pages/menu.html?cat=Cakes">Cakes</a></li><li><a class="fcat" href="pages/menu.html?cat=Pastries">Pastries</a></li><li><a class="fcat" href="pages/menu.html?cat=Cookies">Cookies</a></li><li><a class="fcat" href="pages/menu.html?cat=Pies">Pies</a></li><li><a class="fcat" href="pages/menu.html?cat=Cupcakes">Cupcakes</a></li><li><a class="fcat" href="pages/menu.html?cat=Donuts">Donuts</a></li><li><a class="fcat" href="pages/menu.html?cat=Desserts">Desserts</a></li><li><a class="fcat" href="pages/menu.html?cat=Bread">Bread</a></li><li><a class="fcat" href="pages/menu.html?cat=Coffee">Coffee</a></li><li><a class="fcat" href="pages/menu.html?cat=Cold%20Beverages">Cold Beverages</a></li></ul></div>
+      <div><h2>Contact us</h2><address id="fContact"><a href="pages/contact.html">Prepare an order or question</a></address></div>
+    </div>
+    <nav class="sitemap" aria-label="Sitemap"><h2>Sitemap</h2><div class="sgrid"><div><strong>Experiences</strong><ul><li><a href="index.html#mood">Sweet mood finder</a></li><li><a href="index.html#design">Build your own cake</a></li><li><a href="pages/studio.html#layers">Inside your cake</a></li><li><a href="pages/studio.html#notes">Sweet notes</a></li><li><a href="pages/studio.html#unwrap">Unwrap happiness</a></li><li><a href="pages/offers.html#scratch">Sweet surprise card</a></li><li><a href="pages/journal.html#recipes">Recipe book</a></li><li><a href="pages/contact.html#journey">Order journey</a></li></ul></div><div><strong>Discover</strong><ul><li><a href="index.html">Home</a></li><li><a href="index.html#promise">Our promise</a></li><li><a href="pages/about.html">About Us</a></li><li><a href="pages/gallery.html">Gallery</a></li></ul></div><div><strong>Shop</strong><ul><li><a href="pages/menu.html">Menu</a></li><li><a href="pages/offers.html">Special offers</a></li><li><a href="pages/shop.html">Merchandise</a></li></ul></div><div><strong>Help</strong><ul><li><a href="pages/feedback.html">Customer feedback</a></li><li><a href="pages/faq.html">FAQ</a></li><li><a href="pages/contact.html">Visit, order and contact</a></li></ul></div></div></nav>
+    <p class="copyright">&copy; <span id="year"></span> Bakerz Bite. All rights reserved. Photography from Unsplash.</p>
+  </div>
+</footer>
+
+<aside class="ticker" aria-label="Date, time and location">
+  <div class="track-box"><div class="track">
+    <div class="run"><span class="t-date"></span><span class="t-time"></span><span class="t-loc">Location not shared</span></div>
+    <div class="run" aria-hidden="true"><span class="t-date"></span><span class="t-time"></span><span class="t-loc">Location not shared</span></div>
+  </div></div>
+  <button type="button" id="locate">Share location</button>
+  <button type="button" id="pause" aria-pressed="false">Pause</button>
+</aside>
+
+<button class="btn glass fab" data-basket aria-label="Open cart"><span>Cart (<span class="count">0</span>)</span></button>
+
+<dialog id="detail" aria-labelledby="dTitle">
+  <div class="detail">
+    <img id="dImg" alt="">
+    <div class="dbody"><span class="tag2" id="dCat"></span><h3 id="dTitle"></h3><p id="dText"></p>
+      <dl><div><dt>Ingredients</dt><dd id="dIng"></dd></div><div><dt>Allergens</dt><dd id="dAll"></dd></div><div><dt>Dietary</dt><dd id="dDiet"></dd></div></dl>
+      <p><small>Sample information. Cross-contact is possible; please confirm with staff.</small></p>
+      <div class="row" style="margin-top:16px"><span class="price" id="dPrice"></span><span class="actions"><button class="btn glass small" data-close>Close</button><button class="btn primary small" id="dAdd">Add to Cart</button></span></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="lightbox" aria-label="Photo viewer">
+  <figure><img id="lImg" alt=""><figcaption id="lCap"></figcaption></figure>
+  <div class="lbar"><button class="btn glass small" id="prev">Previous</button><button class="btn primary small" data-close>Close</button><button class="btn glass small" id="next">Next</button></div>
+</dialog>
+<dialog id="basket" aria-labelledby="bTitle">
+  <div class="dbody"><h3 id="bTitle">Your cart</h3><div id="lines"></div>
+    <div class="row" style="margin-top:20px"><button class="btn glass small" data-close>Keep browsing</button><button class="btn primary small" id="checkout">Continue to order</button></div>
+  </div>
+</dialog>
+
+<div id="bbProgress" aria-hidden="true"></div>
+<script src="js/script.js"></script>
+<script src="js/premium.js"></script>
+<script src="js/features.js"></script>
+<script src="js/experience.js"></script>
+</body>
+</html>
